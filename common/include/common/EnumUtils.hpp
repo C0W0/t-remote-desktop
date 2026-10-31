@@ -11,11 +11,19 @@
 
 #include "magic_enum/magic_enum.hpp"
 
-template <typename T>
-inline constexpr bool is_bit_operation_enabled_v = false;
+namespace enum_utils {
+template<typename T>
+requires (std::is_enum_v<T>)
+constexpr std::string_view toString(T type) {
+    return magic_enum::enum_name(type);
+}
 
 template <typename T>
-concept EnumWithBitOperation = std::is_enum_v<T> && is_bit_operation_enabled_v<T>;
+inline constexpr bool is_bit_operation_enabled_v = false;
+}
+
+template <typename T>
+concept EnumWithBitOperation = std::is_enum_v<T> && enum_utils::is_bit_operation_enabled_v<T>;
 
 template <EnumWithBitOperation T>
 T operator|(T lhs, T rhs) {
@@ -56,14 +64,6 @@ T& operator&=(T& lhs, T rhs) {
 template <EnumWithBitOperation T>
 T& operator^=(T& lhs, T rhs) {
     return lhs = lhs ^ rhs;
-}
-
-namespace enum_utils {
-template<typename T>
-requires (std::is_enum_v<T>)
-constexpr std::string_view toString(T type) {
-    return magic_enum::enum_name(type);
-}
 }
 
 #endif //TRDP_ENUMUTILS_H
