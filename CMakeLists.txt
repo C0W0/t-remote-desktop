@@ -40,6 +40,7 @@ FetchContent_Declare(SDL3
 FetchContent_MakeAvailable(SDL3)
 
 add_subdirectory(app)
+add_subdirectory(courier)
 add_subdirectory(common)
 add_subdirectory(core)
 add_subdirectory(network)

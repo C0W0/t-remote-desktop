@@ -28,12 +28,14 @@ enum class ClientMessageType : std::uint16_t {
     SHARED_MESSAGE_TYPES(ENUM_ITEM)
     Auth,
     Control,
+    CourierHandshake,
 };
 
 enum class ServerMessageType : std::uint16_t {
     SHARED_MESSAGE_TYPES(ENUM_ITEM)
     Response,
     ImageFrame,
+    FileChunkRequest,
 };
 
 struct TransportHeader {
