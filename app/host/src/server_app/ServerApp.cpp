@@ -22,7 +22,7 @@ std::jthread run(
 ) {
     using namespace network;
     
-    std::jthread threadHandle([&connectionSocket, rx = std::move(rx), abortCommand = std::move(abortCommand)] mutable {
+    std::jthread threadHandle([&connectionSocket, rx = std::move(rx), abortCommand = std::move(abortCommand)]() mutable {
         auto connection = connectionSocket.load();
         std::string buffer;
         buffer.reserve(DEFAULT_BUFLEN);
